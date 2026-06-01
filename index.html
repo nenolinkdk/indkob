@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Indkøbsseddel Hillerød</title>
+    <meta name="theme-color" content="#1f7a4d" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="planner" aria-labelledby="app-title">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Hillerød indkøb</p>
+            <h1 id="app-title">Vælg varer, få en klar indkøbsseddel</h1>
+          </div>
+          <div class="store-card">
+            <label for="storeSelect">Supermarked</label>
+            <select id="storeSelect">
+              <option value="rema">REMA 1000</option>
+              <option value="netto">Netto</option>
+              <option value="foetex">føtex</option>
+              <option value="lidl">Lidl</option>
+              <option value="meny">MENY</option>
+              <option value="superbrugsen">SuperBrugsen</option>
+            </select>
+          </div>
+        </header>
+
+        <div class="controls">
+          <label class="search">
+            <span>Søg vare</span>
+            <input id="searchInput" type="search" placeholder="fx mælk, rugbrød, bananer" autocomplete="off" />
+          </label>
+          <form id="customForm" class="custom-form">
+            <label>
+              <span>Tilføj selv</span>
+              <input id="customItem" type="text" placeholder="Skriv en vare" autocomplete="off" />
+            </label>
+            <select id="customCategory" aria-label="Kategori"></select>
+            <button type="submit">Tilføj</button>
+          </form>
+        </div>
+
+        <nav id="categoryTabs" class="tabs" aria-label="Varekategorier"></nav>
+
+        <section id="itemGrid" class="item-grid" aria-live="polite"></section>
+      </section>
+
+      <aside class="list-panel" aria-labelledby="listTitle">
+        <div class="list-header">
+          <div>
+            <p id="storeHint" class="eyebrow"></p>
+            <h2 id="listTitle">Indkøbsseddel</h2>
+          </div>
+          <span id="itemCount" class="count">0 varer</span>
+        </div>
+
+        <div id="shoppingList" class="shopping-list empty">
+          <p>Vælg varer fra listen, eller tilføj dine egne.</p>
+        </div>
+
+        <div class="actions">
+          <button id="copyButton" type="button">Kopiér</button>
+          <button id="printButton" type="button">Print</button>
+          <button id="clearButton" type="button" class="danger">Ryd</button>
+        </div>
+      </aside>
+    </main>
+
+    <template id="itemTemplate">
+      <article class="item-card">
+        <button class="item-main" type="button"></button>
+        <div class="qty">
+          <button class="qty-minus" type="button" aria-label="Fjern en">−</button>
+          <span class="qty-value"></span>
+          <button class="qty-plus" type="button" aria-label="Tilføj en">+</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="./app.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./service-worker.js");
+        });
+      }
+    </script>
+  </body>
+</html>

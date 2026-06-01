@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title>Indkøbsseddel Hillerød</title>
+  <rect width="512" height="512" rx="96" fill="#1f7a4d"/>
+  <path d="M150 126h212c20 0 36 16 36 36v236c0 20-16 36-36 36H150c-20 0-36-16-36-36V162c0-20 16-36 36-36Z" fill="#fffaf0"/>
+  <path d="M174 198h164M174 264h164M174 330h118" fill="none" stroke="#1f7a4d" stroke-width="30" stroke-linecap="round"/>
+  <path d="m172 386 38 38 94-106" fill="none" stroke="#efb24a" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

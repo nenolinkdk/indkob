@@ -1,0 +1,20 @@
+{
+  "name": "Indkøbsseddel Hillerød",
+  "short_name": "Indkøb",
+  "description": "Privat indkøbsseddel til Hillerød med varer sorteret efter butik.",
+  "lang": "da",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f4ec",
+  "theme_color": "#1f7a4d",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
